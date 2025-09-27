@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Math</title>
+</head>
+<body style="background-color: gray;">
+    <h1 style="color: red;" id="Title">Magic Math</h1>
+    <h2 style="color: white;" id="Des">A fun math quiz of 5 questions! get all 5 correct and you win! otherwise.. you lose!</h2>
+    <button style="background-color: aqua;" id="Button" onclick="Play()">Play!</button>
+    <h3 style="color: white; display: none;" id="MText">Which mode?</h3>
+    <button style="background-color: yellow; display: none;" id="Add" onclick="Add()">Addition</button>
+    <button style="background-color: red; display: none;" id="Sub" onclick="Sub()">Subtraction</button>
+    <button style="background-color: greenyellow; display: none;" id="Mutilply" onclick="Muil()">Mutilplication</button>
+    <button style="background-color: cyan; display: none;" id="Dis" onclick="Dis()">Division</button>
+    <h4 id="dummy" style="color: white; display: none;"></h4>
+    <input style="display: none;" type="text" id="Input" placeholder="Whats the answer?...">
+    <button style="background-color: greenyellow; display: none;" id="Check" onclick="check()">Check</button>
+    <h5 id="yn" style="display: none;"></h5>
+    <h6 id="correct" style="display: none;"></h6>
+    <h7 id="wrong" style="display: none;"></h7>
+
+    <script>
+        let adding = ["12 + 7 = ?", "25 + 14 = ?", "36 + 9 = ?", "48 + 11 = ?", "53 + 6 = ?"];
+        let subing = ["15 − 7 = ?", "28 − 12 = ?", "34 − 9 = ?", "50 − 23 = ?", "41 − 8 = ?"];
+        let mutiling = ["12 × 3 = ?", "7 × 8 = ?", "15 × 4 = ?", "9 × 6 = ?", "11 × 5 = ?"];
+        let dising = ["36 ÷ 6 = ?", "48 ÷ 8 = ?", "56 ÷ 7 = ?", "81 ÷ 9 = ?", "72 ÷ 12 = ?"];
+        let numbers = [];
+        let Title = document.getElementById("Title");
+        let Des = document.getElementById("Des");
+        let yn = document.getElementById("yn");
+        let c = document.getElementById("correct");
+        let w = document.getElementById("wrong");
+        let Button = document.getElementById("Button");
+        let MText = document.getElementById("MText");
+        let add = document.getElementById("Add");
+        let sub = document.getElementById("Sub");
+        let Mutilply = document.getElementById("Mutilply");
+        let dis = document.getElementById("Dis");
+        let Check = document.getElementById("Check");
+        let dummy = document.getElementById("dummy");
+        let Input = document.getElementById("Input");
+        let index;
+        let answer;
+        let a;
+        let b;
+        let user;
+        let mode;
+        let howmany;
+        let correct;
+        let wrong;
+
+        function Play() {
+            howmany = 0;
+            correct = 0;
+            wrong = 0;
+            Title.style.display = "none";
+            Des.style.display = "none";
+            Button.style.display = "none";
+            MText.style.display = "block";
+            add.style.display = "inline-block";
+            sub.style.display = "inline-block";
+            Mutilply.style.display = "inline-block";
+            dis.style.display = "inline-block";
+        };
+        
+        function Add() {
+            mode = "Add";
+            yn.textContent = "";
+            MText.style.display = "none";
+            add.style.display = "none";
+            sub.style.display = "none";
+            Mutilply.style.display = "none";
+            dis.style.display = "none";
+            Input.style.display = "block";
+            Check.style.display = "inline-block";
+            index = Math.floor(Math.random() * adding.length);
+            dummy.textContent = adding[index];
+            dummy.style.display = "block";
+            let str = dummy.textContent;
+            numbers = str.match(/\d+/g);
+            a = Number(numbers[0]);
+            b = Number(numbers[1]);
+            answer = a + b;
+        };
+        function Sub() {
+            mode = "Sub";
+            yn.textContent = "";
+            MText.style.display = "none";
+            add.style.display = "none";
+            sub.style.display = "none";
+            Mutilply.style.display = "none";
+            dis.style.display = "none";
+            Input.style.display = "block";
+            Check.style.display = "inline-block";
+            index = Math.floor(Math.random() * subing.length);
+            dummy.textContent = subing[index];
+            dummy.style.display = "block";
+            let str = dummy.textContent;
+            numbers = str.match(/\d+/g);
+            a = Number(numbers[0]);
+            b = Number(numbers[1]);
+            answer = a - b;
+        };
+        function Muil() {
+            mode = "Muil";
+            yn.textContent = "";
+            MText.style.display = "none";
+            add.style.display = "none";
+            sub.style.display = "none";
+            Mutilply.style.display = "none";
+            dis.style.display = "none";
+            Input.style.display = "block";
+            Check.style.display = "inline-block";
+            index = Math.floor(Math.random() * mutiling.length);
+            dummy.textContent = mutiling[index];
+            dummy.style.display = "block";
+            let str = dummy.textContent;
+            numbers = str.match(/\d+/g);
+            a = Number(numbers[0]);
+            b = Number(numbers[1]);
+            answer = a * b;
+        };
+        function Dis() {
+            mode = "Dis";
+            yn.textContent = "";
+            MText.style.display = "none";
+            add.style.display = "none";
+            sub.style.display = "none";
+            Mutilply.style.display = "none";
+            dis.style.display = "none";
+            Input.style.display = "block";
+            Check.style.display = "inline-block";
+            index = Math.floor(Math.random() * dising.length);
+            dummy.textContent = dising[index];
+            dummy.style.display = "block";
+            let str = dummy.textContent;
+            numbers = str.match(/\d+/g);
+            a = Number(numbers[0]);
+            b = Number(numbers[1]);
+            answer = a / b;
+        };
+        function check() {
+            howmany++;
+            user = Number(Input.value);
+            if (howmany != 5) {
+                if (user === answer) {
+                correct++;
+                yn.style.display = "block";
+                yn.textContent = "Correct!";
+                if (mode === "Add") {
+                    Add();
+                } else if (mode === "Sub") {
+                    Sub();
+                } else if (mode === "Muil") {
+                    Muil();
+                } else if (mode === "Dis") {
+                    Dis();
+                }
+            } else {
+                wrong++;
+                yn.style.display = "block";
+                yn.textContent = "Wrong! the answer is " + answer + "!";
+            }
+            } else {
+                Input.style.display = "none";
+                Check.style.display = "none";
+                dummy.style.display = "none";
+                yn.style.display = "block";
+                yn.textContent = "You got " + correct + " correct and " + wrong + " wrong!";
+            };
+            
+        };
+    </script>
+</body>
+</html>
